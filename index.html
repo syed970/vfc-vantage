@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #0B0C0A; }
+    a { color: #FF6A2B; text-decoration: none; }
+    a:hover { color: #FF8B55; }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    ::-webkit-scrollbar { display: none; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ringIn { from { stroke-dashoffset: 528; } }
+    @keyframes ringInSm { from { stroke-dashoffset: 251; } }
+    @keyframes scanPulse { 0% { transform: scale(0.9); opacity: 0.7; } 70% { transform: scale(1.6); opacity: 0; } 100% { opacity: 0; } }
+    @keyframes hotPulse { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes drawLine { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+  </style>
+</helmet>
+
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px; background: #0B0C0A;">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="430px,900px">
+<div style="height: 100%; display: flex; flex-direction: column; background: #121310; color: #F4F2EC; font-family: 'Archivo', Helvetica, Arial, sans-serif; overflow: hidden;">
+
+  <div ref="{{ scrollRef }}" style="flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
+
+    <!-- ══════════ ONBOARDING ══════════ -->
+    <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Onboarding — Connect Your Gear" style="min-height: 100%; display: flex; flex-direction: column; padding: 64px 24px 40px; animation: fadeUp 0.4s ease both;">
+
+        <sc-if value="{{ obStep0 }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 18px; animation: fadeUp 0.45s ease both;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="assets/vf-logo.png" alt="VF" style="width: 36px; height: 36px; display: block;">
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: #6F6E66;">VF CORPORATION</div>
+            </div>
+            <div style="flex: 1; min-height: 200px; position: relative; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.07); background: #20211E;">
+              <video src="assets/hero.mp4" ref="{{ heroVideoRef }}" autoPlay="{{ true }}" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video>
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,19,16,0) 55%, rgba(18,19,16,0.55)); pointer-events: none;"></div>
+            </div>
+            <div style="font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 0.95;">VANTAGE</div>
+            <div style="font-size: 22px; font-weight: 500; line-height: 1.35; color: #F4F2EC; max-width: 300px;">Move better. Recover smarter. <span style="color: #FF6A2B;">Age well.</span></div>
+            <div style="font-size: 15px; line-height: 1.6; color: #A19F96; max-width: 320px;">Every piece of your VF gear carries a sensor. Vantage brings them together — and Darwin, your movement coach, turns the signals into one clear plan each day.</div>
+            <div style="height: 24px;"></div>
+            <div onClick="{{ startSetup }}" style="background: #FF6A2B; color: #161511; border-radius: 999px; padding: 17px 24px; font-weight: 700; font-size: 16px; text-align: center; cursor: pointer;">Set up my gear</div>
+            <div style="text-align: center; font-size: 13px; color: #6F6E66;">Takes about a minute</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ obStep1 }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; display: flex; flex-direction: column; animation: fadeUp 0.45s ease both;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66;">SETUP</div>
+            <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin-top: 12px; line-height: 1.1;">Connect your gear</div>
+            <div style="font-size: 15px; color: #A19F96; margin-top: 10px; line-height: 1.5;">Hold your phone near the woven tag on any VF smart product.</div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 28px;">
+              <sc-if value="{{ scanned1 }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 14px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px; animation: fadeUp 0.4s ease both;">
+                  <div style="width: 44px; height: 44px; border-radius: 12px; background: #222320; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #A19F96;">TNF</div>
+                  <div style="flex: 1;">
+                    <div style="font-weight: 700; font-size: 15px;">Summit Sense Jacket</div>
+                    <div style="font-size: 12px; color: #6F6E66; margin-top: 2px;">The North Face · breath, posture, thermo</div>
+                  </div>
+                  <div style="width: 22px; height: 22px; border-radius: 50%; background: rgba(150,192,110,0.15); color: #96C06E; display: flex; align-items: center; justify-content: center; font-size: 12px;">✓</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ scanned2 }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 14px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px; animation: fadeUp 0.4s ease both;">
+                  <div style="width: 44px; height: 44px; border-radius: 12px; background: #222320; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #A19F96;">VANS</div>
+                  <div style="flex: 1;">
+                    <div style="font-weight: 700; font-size: 15px;">UltraRange Sense</div>
+                    <div style="font-size: 12px; color: #6F6E66; margin-top: 2px;">Vans · pressure, gait, impact</div>
+                  </div>
+                  <div style="width: 22px; height: 22px; border-radius: 50%; background: rgba(150,192,110,0.15); color: #96C06E; display: flex; align-items: center; justify-content: center; font-size: 12px;">✓</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ scanned3 }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 14px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px; animation: fadeUp 0.4s ease both;">
+                  <div style="width: 44px; height: 44px; border-radius: 12px; background: #222320; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #A19F96;">TNF</div>
+                  <div style="flex: 1;">
+                    <div style="font-weight: 700; font-size: 15px;">Borealis Sense Pack</div>
+                    <div style="font-size: 12px; color: #6F6E66; margin-top: 2px;">The North Face · load, balance, strain</div>
+                  </div>
+                  <div style="width: 22px; height: 22px; border-radius: 50%; background: rgba(150,192,110,0.15); color: #96C06E; display: flex; align-items: center; justify-content: center; font-size: 12px;">✓</div>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="flex: 1;"></div>
+
+            <sc-if value="{{ scanIncomplete }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 0;">
+                <div onClick="{{ scanNext }}" style="position: relative; width: 108px; height: 108px; cursor: pointer;">
+                  <div style="position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255,106,43,0.5); animation: scanPulse 1.8s ease-out infinite;"></div>
+                  <div style="position: absolute; inset: 14px; border-radius: 50%; background: #FF6A2B; display: flex; align-items: center; justify-content: center; color: #161511; font-weight: 800; font-size: 14px; letter-spacing: 0.02em;">SCAN</div>
+                </div>
+                <div style="font-size: 13px; color: #6F6E66;">{{ scanHint }}</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ scanDone }}" hint-placeholder-val="{{ false }}">
+              <div style="animation: fadeUp 0.4s ease both;">
+                <div style="text-align: center; font-size: 14px; color: #96C06E; margin-bottom: 16px;">3 of 3 connected — one intelligence layer, head to toe</div>
+                <div onClick="{{ enterApp }}" style="background: #FF6A2B; color: #161511; border-radius: 999px; padding: 17px 24px; font-weight: 700; font-size: 16px; text-align: center; cursor: pointer;">Meet Darwin</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+      </div>
+    </sc-if>
+
+    <!-- ══════════ TODAY ══════════ -->
+    <sc-if value="{{ isToday }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Today (Home)" style="padding: 62px 20px 28px; animation: fadeUp 0.35s ease both;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66;">FRI · JUL 10</div>
+            <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px;">Morning, Maya</div>
+          </div>
+          <div onClick="{{ goMembership }}" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #FF6A2B, #B33F12); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #161511; cursor: pointer;">M</div>
+        </div>
+
+        <!-- Vitality ring -->
+        <div style="display: flex; flex-direction: column; align-items: center; margin-top: 22px;">
+          <div style="position: relative; width: 216px; height: 216px;">
+            <svg viewBox="0 0 200 200" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+              <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10"></circle>
+              <circle cx="100" cy="100" r="84" fill="none" stroke="#FF6A2B" stroke-width="10" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="95" style="animation: ringIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;"></circle>
+            </svg>
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <div style="font-size: 68px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;">82</div>
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #6F6E66; margin-top: 6px;">VITALITY</div>
+            </div>
+          </div>
+          <div style="font-size: 16px; line-height: 1.55; color: #D8D6CE; text-align: center; max-width: 320px; margin-top: 14px; text-wrap: pretty;">You're well recovered and ready to move — but your <span style="color: #FF6A2B; font-weight: 600;">left foot is loading heavier</span> than usual. Let's protect it today.</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66; margin-top: 10px;">— DARWIN</div>
+        </div>
+
+        <!-- Biological age -->
+        <div onClick="{{ goTrends }}" style="position: relative; overflow: hidden; background: linear-gradient(150deg, #1F1B17, #171815); border: 1px solid rgba(150,192,110,0.32); border-radius: 22px; padding: 20px; margin-top: 22px; cursor: pointer;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66;">BIOLOGICAL AGE</div>
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #96C06E; background: rgba(150,192,110,0.12); border-radius: 999px; padding: 4px 10px;">
+              <span style="font-size: 13px; line-height: 1;">↓</span> 5 YEARS YOUNGER
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 20px; margin-top: 14px;">
+            <div style="display: flex; align-items: baseline; gap: 4px;">
+              <div style="font-size: 60px; font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; color: #96C06E;">33</div>
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #6F6E66; padding-bottom: 8px;">YRS</div>
+            </div>
+            <div style="flex: 1; padding-bottom: 4px;">
+              <div style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #2C2D29;">
+                <div style="width: 46%; background: linear-gradient(90deg, #96C06E, #7FB05A);"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 7px;">
+                <span style="font-size: 11px; color: #96C06E; font-weight: 600;">Biological 33</span>
+                <span style="font-size: 11px; color: #6F6E66;">Chronological 38</span>
+              </div>
+            </div>
+          </div>
+          <div style="font-size: 13.5px; color: #D8D6CE; line-height: 1.55; margin-top: 16px; text-wrap: pretty;">Your body is running <span style="color: #96C06E; font-weight: 600;">five years ahead of the calendar.</span> Smooth movement and rising cold resilience are what buy those years back — keep showing up and the gap only widens in your favor.</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #6F6E66; margin-top: 12px;">— DARWIN</div>
+        </div>
+
+        <!-- Insight cards -->
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66; margin: 26px 0 12px;">TODAY'S FOCUS</div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div onClick="{{ goDarwin }}" style="background: #1B1C19; border: 1px solid rgba(255,106,43,0.35); border-radius: 20px; padding: 18px; cursor: pointer;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="width: 7px; height: 7px; border-radius: 50%; background: #FF6A2B;"></div>
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #FF6A2B;">PRIORITY · 3 SIGNALS</div>
+            </div>
+            <div style="font-size: 17px; font-weight: 700; margin-top: 10px; line-height: 1.3;">Your left side is compensating</div>
+            <div style="font-size: 13.5px; color: #A19F96; line-height: 1.5; margin-top: 6px;">Footwear, jacket and pack all point the same way. I've put a plan together — takes 20 seconds to read.</div>
+            <div style="display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 600; color: #FF6A2B;">See why <span style="font-size: 15px;">→</span></div>
+          </div>
+          <div onClick="{{ goJacket }}" style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 18px; cursor: pointer;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #6F6E66;">JACKET · THERMO</div>
+            <div style="font-size: 16px; font-weight: 700; margin-top: 8px; line-height: 1.3;">Cold adaptation is trending up</div>
+            <div style="font-size: 13.5px; color: #A19F96; line-height: 1.5; margin-top: 5px;">Those chilly weekend hikes are paying off — your body warms up 12% faster than in June.</div>
+          </div>
+          <div onClick="{{ goDarwin }}" style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 18px; cursor: pointer;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #6F6E66;">RECOVERY</div>
+            <div style="font-size: 16px; font-weight: 700; margin-top: 8px; line-height: 1.3;">Protect tonight's wind-down</div>
+            <div style="font-size: 13.5px; color: #A19F96; line-height: 1.5; margin-top: 5px;">HRV dipped 9% overnight. A screen-free hour before bed should bring it back by morning.</div>
+          </div>
+        </div>
+
+        <!-- Gear strip -->
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66; margin: 26px 0 12px;">YOUR GEAR</div>
+        <div style="display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px;">
+          <div onClick="{{ goFootwear }}" style="flex: 0 0 auto; width: 150px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 14px; cursor: pointer;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <div style="width: 6px; height: 6px; border-radius: 50%; background: #96C06E; animation: dotBlink 2.4s ease infinite;"></div>
+              <div style="font-size: 11px; color: #6F6E66;">Live</div>
+            </div>
+            <div style="font-weight: 700; font-size: 13.5px; margin-top: 10px;">UltraRange Sense</div>
+            <div style="font-size: 11px; color: #6F6E66;">Vans</div>
+            <div style="margin-top: 10px; font-size: 11.5px; color: #E8B44C; font-weight: 600;">Sole 19% · replace soon</div>
+          </div>
+          <div onClick="{{ goJacket }}" style="flex: 0 0 auto; width: 150px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 14px; cursor: pointer;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <div style="width: 6px; height: 6px; border-radius: 50%; background: #96C06E; animation: dotBlink 2.4s ease infinite;"></div>
+              <div style="font-size: 11px; color: #6F6E66;">Live</div>
+            </div>
+            <div style="font-weight: 700; font-size: 13.5px; margin-top: 10px;">Summit Sense</div>
+            <div style="font-size: 11px; color: #6F6E66;">The North Face</div>
+            <div style="margin-top: 10px; font-size: 11.5px; color: #96C06E; font-weight: 600;">Healthy · 98%</div>
+          </div>
+          <div onClick="{{ goPack }}" style="flex: 0 0 auto; width: 150px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 14px; cursor: pointer;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <div style="width: 6px; height: 6px; border-radius: 50%; background: #7A8CA3;"></div>
+              <div style="font-size: 11px; color: #6F6E66;">Synced 38m</div>
+            </div>
+            <div style="font-weight: 700; font-size: 13.5px; margin-top: 10px;">Borealis Sense</div>
+            <div style="font-size: 11px; color: #6F6E66;">The North Face</div>
+            <div style="margin-top: 10px; font-size: 11.5px; color: #96C06E; font-weight: 600;">Healthy · 96%</div>
+          </div>
+        </div>
+
+        <!-- Longevity teaser -->
+        <div onClick="{{ goTrends }}" style="display: flex; align-items: center; gap: 16px; background: linear-gradient(135deg, #1B1C19, #232420); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 18px; margin-top: 22px; cursor: pointer;">
+          <div style="flex: 1;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66;">LONGEVITY INDEX</div>
+            <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px;">
+              <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em;">76</div>
+              <div style="font-size: 13px; font-weight: 600; color: #96C06E;">+4 this quarter</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 120 28" style="width: 110px; height: 28px;">
+            <polyline points="0,20 15,18 30,19 45,15 60,16 75,12 90,13 105,10 120,8" fill="none" stroke="#96C06E" stroke-width="2" stroke-linecap="round"></polyline>
+          </svg>
+        </div>
+
+        <div onClick="{{ restartDemo }}" style="display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 20px; padding: 10px; font-size: 12.5px; font-weight: 600; color: #6F6E66; cursor: pointer;">↺ Restart demo</div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ DARWIN ══════════ -->
+    <sc-if value="{{ isDarwin }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Darwin (AI Coach)" style="padding: 62px 20px 28px; animation: fadeUp 0.35s ease both;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FF8B55, #B33F12); display: flex; align-items: center; justify-content: center;">
+            <div style="width: 10px; height: 10px; border-radius: 50%; background: #161511;"></div>
+          </div>
+          <div>
+            <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em;">Darwin</div>
+            <div style="font-size: 12px; color: #6F6E66;">Your movement coach · reading 3 gear sensors</div>
+          </div>
+        </div>
+
+        <!-- Fusion moment -->
+        <div style="background: #171815; border: 1px solid rgba(255,106,43,0.4); border-radius: 22px; padding: 20px; margin-top: 20px; box-shadow: 0 0 40px rgba(255,106,43,0.07);">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #FF6A2B;">THREE SIGNALS · ONE PATTERN</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
+            <div onClick="{{ goFootwear }}" style="display: flex; align-items: center; gap: 10px; background: #1F201C; border-radius: 12px; padding: 10px 12px; cursor: pointer;">
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #161511; background: #FF6A2B; border-radius: 5px; padding: 3px 6px;">SHOES</div>
+              <div style="flex: 1; font-size: 13px; color: #D8D6CE;">Left load 54% vs right 46%</div>
+              <div style="color: #6F6E66; font-size: 13px;">→</div>
+            </div>
+            <div onClick="{{ goJacket }}" style="display: flex; align-items: center; gap: 10px; background: #1F201C; border-radius: 12px; padding: 10px 12px; cursor: pointer;">
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #161511; background: #FF6A2B; border-radius: 5px; padding: 3px 6px;">JACKET</div>
+              <div style="flex: 1; font-size: 13px; color: #D8D6CE;">Breathing +1.8/min · HRV −9% overnight</div>
+              <div style="color: #6F6E66; font-size: 13px;">→</div>
+            </div>
+            <div onClick="{{ goPack }}" style="display: flex; align-items: center; gap: 10px; background: #1F201C; border-radius: 12px; padding: 10px 12px; cursor: pointer;">
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #161511; background: #FF6A2B; border-radius: 5px; padding: 3px 6px;">PACK</div>
+              <div style="flex: 1; font-size: 13px; color: #D8D6CE;">9.4 kg carried 58/42 left-heavy yesterday</div>
+              <div style="color: #6F6E66; font-size: 13px;">→</div>
+            </div>
+          </div>
+          <div style="font-size: 16px; line-height: 1.55; color: #F4F2EC; margin-top: 16px; text-wrap: pretty;">Three signals point the same way — your <strong>left side is compensating</strong> and recovery dipped. Today: lighten the pack, favor symmetry, and I'll recheck tonight.</div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06);">
+            <div style="font-size: 12px; color: #6F6E66; line-height: 1.4;">No wrist device could see this. It takes your shoes, jacket and pack — together.</div>
+          </div>
+        </div>
+
+        <!-- Plan -->
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66; margin: 22px 0 10px;">TODAY'S PLAN</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{ planItems }}" as="p" hint-placeholder-count="3">
+            <div onClick="{{ p.toggle }}" style="display: flex; align-items: center; gap: 12px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 14px 16px; cursor: pointer;">
+              <div style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{ p.ringColor }}; background: {{ p.fill }}; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #161511; flex-shrink: 0;">{{ p.check }}</div>
+              <div style="font-size: 14px; line-height: 1.4; color: {{ p.textColor }}; text-decoration: {{ p.deco }};">{{ p.text }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- Chat -->
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66; margin: 22px 0 10px;">ASK DARWIN</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{ chatMsgs }}" as="m" hint-placeholder-count="1">
+            <div style="align-self: {{ m.align }}; max-width: 85%; background: {{ m.bg }}; color: {{ m.col }}; border-radius: 16px; padding: 12px 15px; font-size: 14px; line-height: 1.5; animation: fadeUp 0.3s ease both;">{{ m.text }}</div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <input value="{{ chatText }}" onChange="{{ onChatChange }}" onKeyDown="{{ onChatKey }}" placeholder="Ask about today's plan…" style="flex: 1; background: #1B1C19; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 13px 18px; color: #F4F2EC; font-size: 14px; font-family: 'Archivo', sans-serif; outline: none;">
+          <div onClick="{{ sendChat }}" style="width: 46px; height: 46px; border-radius: 50%; background: #FF6A2B; color: #161511; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; flex-shrink: 0;">↑</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ GEAR HUB ══════════ -->
+    <sc-if value="{{ isGear }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Gear Hub" style="padding: 62px 20px 28px; animation: fadeUp 0.35s ease both;">
+        <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em;">Gear</div>
+        <div style="font-size: 14px; color: #A19F96; margin-top: 4px;">Three sensors. One intelligence layer.</div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+          <div onClick="{{ goFootwear }}" style="background: linear-gradient(150deg, #1D1E1A, #171815); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 20px; cursor: pointer;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #6F6E66;">VANS · FOOTWEAR</div>
+                <div style="font-size: 20px; font-weight: 800; margin-top: 6px;">UltraRange Sense</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #96C06E;"><div style="width: 6px; height: 6px; border-radius: 50%; background: #96C06E; animation: dotBlink 2.4s ease infinite;"></div>Live</div>
+            </div>
+            <div style="display: flex; gap: 20px; margin-top: 16px;">
+              <div><div style="font-size: 22px; font-weight: 800;">87</div><div style="font-size: 11px; color: #6F6E66;">Gait symmetry</div></div>
+              <div><div style="font-size: 22px; font-weight: 800;">8,420</div><div style="font-size: 11px; color: #6F6E66;">Steps</div></div>
+              <div><div style="font-size: 22px; font-weight: 800; color: #E8B44C;">19%</div><div style="font-size: 11px; color: #6F6E66;">Sole life</div></div>
+            </div>
+          </div>
+
+          <div onClick="{{ goJacket }}" style="background: linear-gradient(150deg, #1D1E1A, #171815); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 20px; cursor: pointer;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #6F6E66;">THE NORTH FACE · OUTERWEAR</div>
+                <div style="font-size: 20px; font-weight: 800; margin-top: 6px;">Summit Sense Jacket</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #96C06E;"><div style="width: 6px; height: 6px; border-radius: 50%; background: #96C06E; animation: dotBlink 2.4s ease infinite;"></div>Live</div>
+            </div>
+            <div style="display: flex; gap: 20px; margin-top: 16px;">
+              <div><div style="font-size: 22px; font-weight: 800;">78</div><div style="font-size: 11px; color: #6F6E66;">Posture</div></div>
+              <div><div style="font-size: 22px; font-weight: 800;">14.2</div><div style="font-size: 11px; color: #6F6E66;">Breaths/min</div></div>
+              <div><div style="font-size: 22px; font-weight: 800; color: #96C06E;">+12%</div><div style="font-size: 11px; color: #6F6E66;">Cold adapt</div></div>
+            </div>
+          </div>
+
+          <div onClick="{{ goPack }}" style="background: linear-gradient(150deg, #1D1E1A, #171815); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 20px; cursor: pointer;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #6F6E66;">THE NORTH FACE · PACK</div>
+                <div style="font-size: 20px; font-weight: 800; margin-top: 6px;">Borealis Sense</div>
+              </div>
+              <div style="font-size: 11px; color: #6F6E66;">Synced 38m ago</div>
+            </div>
+            <div style="display: flex; gap: 20px; margin-top: 16px;">
+              <div><div style="font-size: 22px; font-weight: 800;">9.4<span style="font-size: 13px; font-weight: 600; color: #6F6E66;"> kg</span></div><div style="font-size: 11px; color: #6F6E66;">Yesterday's load</div></div>
+              <div><div style="font-size: 22px; font-weight: 800; color: #E8B44C;">58/42</div><div style="font-size: 11px; color: #6F6E66;">Balance L/R</div></div>
+              <div><div style="font-size: 22px; font-weight: 800;">6.2</div><div style="font-size: 11px; color: #6F6E66;">Exertion</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div onClick="{{ goMembership }}" style="display: flex; align-items: center; justify-content: space-between; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 16px 18px; margin-top: 14px; cursor: pointer;">
+          <div style="font-size: 14px; font-weight: 600;">Vantage membership</div>
+          <div style="color: #6F6E66;">→</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ FOOTWEAR ══════════ -->
+    <sc-if value="{{ isFootwear }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Footwear Module" style="padding: 62px 20px 28px; animation: fadeUp 0.35s ease both;">
+        <div onClick="{{ goGear }}" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6F6E66; cursor: pointer; margin-bottom: 14px;">← Gear</div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+          <div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66;">VANS · FOOTWEAR</div>
+            <div style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px;">UltraRange Sense</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #96C06E; padding-bottom: 6px;"><div style="width: 6px; height: 6px; border-radius: 50%; background: #96C06E; animation: dotBlink 2.4s ease infinite;"></div>Live</div>
+        </div>
+
+        <!-- Pressure heatmap -->
+        <div style="background: #171815; border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 22px; margin-top: 18px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66;">PRESSURE · LAST HOUR</div>
+          <div style="display: flex; justify-content: center; gap: 34px; margin-top: 18px;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+              <div style="position: relative; width: 96px; height: 212px; border-radius: 48px 48px 42px 42px / 82px 82px 52px 52px; background: radial-gradient(56px 48px at 40% 24%, rgba(255,106,43,0.9), rgba(255,106,43,0) 72%), radial-gradient(46px 42px at 55% 84%, rgba(232,180,76,0.55), rgba(232,180,76,0) 72%), radial-gradient(36px 70px at 58% 52%, rgba(122,140,163,0.25), rgba(122,140,163,0) 72%), #20211E; border: 1px solid rgba(255,255,255,0.06);">
+                <div style="position: absolute; left: 22%; top: 13%; width: 42px; height: 38px; border-radius: 50%; background: radial-gradient(circle, rgba(255,140,80,0.75), rgba(255,140,80,0) 70%); animation: hotPulse 1.6s ease-in-out infinite;"></div>
+              </div>
+              <div style="display: flex; align-items: baseline; gap: 5px;"><span style="font-size: 20px; font-weight: 800; color: #FF6A2B;">54%</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6F6E66;">LEFT</span></div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+              <div style="width: 96px; height: 212px; border-radius: 48px 48px 42px 42px / 82px 82px 52px 52px; background: radial-gradient(48px 42px at 58% 26%, rgba(150,192,110,0.5), rgba(150,192,110,0) 72%), radial-gradient(44px 40px at 45% 84%, rgba(122,140,163,0.4), rgba(122,140,163,0) 72%), #20211E; border: 1px solid rgba(255,255,255,0.06); transform: scaleX(-1);"></div>
+              <div style="display: flex; align-items: baseline; gap: 5px;"><span style="font-size: 20px; font-weight: 800;">46%</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6F6E66;">RIGHT</span></div>
+            </div>
+          </div>
+          <div style="font-size: 13.5px; color: #A19F96; line-height: 1.55; margin-top: 16px; text-wrap: pretty;"><span style="color: #FF6A2B; font-weight: 600;">Darwin:</span> Your left forefoot is running hot — the same side your pack loaded yesterday. Keep strides short and even today.</div>
+        </div>
+
+        <!-- Metric grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66;">GAIT SYMMETRY</div>
+            <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px;">87<span style="font-size: 14px; color: #6F6E66; font-weight: 600;">/100</span></div>
+            <div style="display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 10px;">
+              <div style="width: 54%; background: #FF6A2B;"></div>
+              <div style="width: 46%; background: #3A3B36;"></div>
+            </div>
+            <div style="font-size: 11px; color: #6F6E66; margin-top: 6px;">−5 vs your baseline</div>
+          </div>
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66;">CADENCE</div>
+            <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px;">168<span style="font-size: 14px; color: #6F6E66; font-weight: 600;"> spm</span></div>
+            <svg viewBox="0 0 200 48" style="width: 100%; height: 34px; margin-top: 4px;">
+              <polyline points="0,30 20,28 40,31 60,26 80,27 100,24 120,25 140,22 160,24 180,20 200,21" fill="none" stroke="#7A8CA3" stroke-width="2.5" stroke-linecap="round"></polyline>
+            </svg>
+          </div>
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66;">IMPACT LOAD</div>
+            <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px;">2.1<span style="font-size: 14px; color: #6F6E66; font-weight: 600;">× BW</span></div>
+            <div style="font-size: 11px; color: #E8B44C; margin-top: 8px; font-weight: 600;">↑ 8% — worn sole is stiffer</div>
+          </div>
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66;">STEPS · STANDING</div>
+            <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px;">8,420</div>
+            <div style="font-size: 11px; color: #6F6E66; margin-top: 8px;">4h 10m on your feet today</div>
+          </div>
+        </div>
+
+        <!-- Injury risk -->
+        <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 18px; margin-top: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66;">INJURY-RISK TREND · 30 DAYS</div>
+            <div style="font-size: 12px; font-weight: 700; color: #96C06E;">LOW</div>
+          </div>
+          <svg viewBox="0 0 320 56" style="width: 100%; height: 52px; margin-top: 10px;">
+            <rect x="0" y="0" width="320" height="18" fill="rgba(232,180,76,0.06)"></rect>
+            <polyline points="0,44 30,43 60,44 90,42 120,43 150,40 180,41 210,36 240,34 270,35 300,31 320,30" fill="none" stroke="#F4F2EC" stroke-width="2" stroke-linecap="round" stroke-dasharray="420" style="animation: drawLine 1.4s ease-out both;"></polyline>
+            <circle cx="320" cy="30" r="3.5" fill="#FF6A2B"></circle>
+          </svg>
+          <div style="font-size: 13px; color: #A19F96; line-height: 1.5; margin-top: 8px;">Ticking up gently as the sole wears — nothing urgent, worth watching this week.</div>
+        </div>
+
+        <!-- Wear + commerce -->
+        <div style="background: linear-gradient(150deg, #1F1B17, #171815); border: 1px solid rgba(232,180,76,0.3); border-radius: 22px; padding: 20px; margin-top: 12px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <div style="position: relative; width: 76px; height: 76px; flex-shrink: 0;">
+              <svg viewBox="0 0 100 100" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="8"></circle>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#E8B44C" stroke-width="8" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="203" style="animation: ringInSm 1.2s ease-out both;"></circle>
+              </svg>
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 20px; font-weight: 800;">19%</div>
+              </div>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 16px; font-weight: 700; line-height: 1.3;">Your soles are at 19%</div>
+              <div style="font-size: 13px; color: #A19F96; line-height: 1.5; margin-top: 4px;">Worn-out cushioning is already nudging your gait. Reorder now and keep your stride protected.</div>
+            </div>
+          </div>
+          <sc-if value="{{ notReordered }}" hint-placeholder-val="{{ true }}">
+            <div onClick="{{ reorder }}" style="display: flex; align-items: center; justify-content: space-between; background: #F4F2EC; color: #161511; border-radius: 999px; padding: 14px 20px; margin-top: 16px; cursor: pointer;">
+              <div style="font-weight: 700; font-size: 14px;">Reorder UltraRange Sense</div>
+              <div style="font-weight: 700; font-size: 14px;">$128</div>
+            </div>
+            <div style="text-align: center; font-size: 11.5px; color: #6F6E66; margin-top: 10px;">Member price · free shipping · gait profile carries over</div>
+          </sc-if>
+          <sc-if value="{{ reordered }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(150,192,110,0.12); color: #96C06E; border-radius: 999px; padding: 14px 20px; margin-top: 16px; font-weight: 700; font-size: 14px; animation: fadeUp 0.3s ease both;">✓ Ordered — arriving Tuesday</div>
+            <div style="text-align: center; font-size: 11.5px; color: #6F6E66; margin-top: 10px;">Darwin will recalibrate your gait profile on first wear</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ JACKET ══════════ -->
+    <sc-if value="{{ isJacket }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Jacket Module" style="padding: 62px 20px 28px; animation: fadeUp 0.35s ease both;">
+        <div onClick="{{ goGear }}" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6F6E66; cursor: pointer; margin-bottom: 14px;">← Gear</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66;">THE NORTH FACE · OUTERWEAR</div>
+        <div style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px;">Summit Sense Jacket</div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px;">
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; align-items: center;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66; align-self: flex-start;">POSTURE</div>
+            <div style="position: relative; width: 88px; height: 88px; margin-top: 10px;">
+              <svg viewBox="0 0 100 100" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="8"></circle>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#FF6A2B" stroke-width="8" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="55" style="animation: ringInSm 1.2s ease-out both;"></circle>
+              </svg>
+              <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800;">78</div>
+            </div>
+            <div style="font-size: 11px; color: #6F6E66; margin-top: 8px; text-align: center;">Slight lean left after 2pm</div>
+          </div>
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66;">BREATHING</div>
+            <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px;">14.2<span style="font-size: 13px; color: #6F6E66; font-weight: 600;"> /min</span></div>
+            <svg viewBox="0 0 200 48" style="width: 100%; height: 34px; margin-top: 4px;">
+              <polyline points="0,34 25,33 50,34 75,30 100,28 125,26 150,22 175,20 200,18" fill="none" stroke="#E8B44C" stroke-width="2.5" stroke-linecap="round"></polyline>
+            </svg>
+            <div style="font-size: 11px; color: #E8B44C; margin-top: 2px; font-weight: 600;">+1.8 overnight — recovery flag</div>
+          </div>
+        </div>
+
+        <!-- Thermoregulation -->
+        <div style="background: #171815; border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 20px; margin-top: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66;">COLD ADAPTATION</div>
+            <div style="font-size: 13px; font-weight: 700; color: #96C06E;">+12% since June</div>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 5px; height: 64px; margin-top: 16px;">
+            <div style="flex: 1; height: 34%; background: #2C2D29; border-radius: 4px 4px 0 0;"></div>
+            <div style="flex: 1; height: 38%; background: #2C2D29; border-radius: 4px 4px 0 0;"></div>
+            <div style="flex: 1; height: 36%; background: #2C2D29; border-radius: 4px 4px 0 0;"></div>
+            <div style="flex: 1; height: 46%; background: #3E3F38; border-radius: 4px 4px 0 0;"></div>
+            <div style="flex: 1; height: 52%; background: #3E3F38; border-radius: 4px 4px 0 0;"></div>
+            <div style="flex: 1; height: 58%; background: #6b5a3c; border-radius: 4px 4px 0 0;"></div>
+            <div style="flex: 1; height: 66%; background: #97683f; border-radius: 4px 4px 0 0;"></div>
+            <div style="flex: 1; height: 78%; background: #FF6A2B; border-radius: 4px 4px 0 0;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-family: 'IBM PlexMono', monospace; font-size: 9px; color: #6F6E66; margin-top: 6px;"><span>JUN</span><span>JUL</span></div>
+          <div style="font-size: 13.5px; color: #A19F96; line-height: 1.55; margin-top: 12px; text-wrap: pretty;"><span style="color: #FF6A2B; font-weight: 600;">Darwin:</span> Your body now warms itself 12% faster in cold starts — those early-morning ridge hikes are literally training your metabolism. Keep one cold exposure per week.</div>
+        </div>
+
+        <!-- Recovery read -->
+        <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 18px; margin-top: 12px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66;">RECOVERY READ · OVERNIGHT</div>
+          <div style="display: flex; gap: 24px; margin-top: 14px;">
+            <div><div style="font-size: 26px; font-weight: 800;">52<span style="font-size: 13px; color: #6F6E66; font-weight: 600;"> ms</span></div><div style="font-size: 11px; color: #E8B44C; font-weight: 600;">HRV −9%</div></div>
+            <div><div style="font-size: 26px; font-weight: 800;">49<span style="font-size: 13px; color: #6F6E66; font-weight: 600;"> bpm</span></div><div style="font-size: 11px; color: #6F6E66;">Resting HR — normal</div></div>
+            <div><div style="font-size: 26px; font-weight: 800;">7:12</div><div style="font-size: 11px; color: #6F6E66;">Sleep</div></div>
+          </div>
+          <div style="font-size: 13px; color: #A19F96; line-height: 1.5; margin-top: 12px;">A mild dip, consistent with yesterday's asymmetric carry. One easy day brings this back.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ PACK ══════════ -->
+    <sc-if value="{{ isPack }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Backpack Module" style="padding: 62px 20px 28px; animation: fadeUp 0.35s ease both;">
+        <div onClick="{{ goGear }}" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6F6E66; cursor: pointer; margin-bottom: 14px;">← Gear</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66;">THE NORTH FACE · PACK</div>
+        <div style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px;">Borealis Sense</div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px;">
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66;">LOAD · YESTERDAY</div>
+            <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px;">9.4<span style="font-size: 14px; color: #6F6E66; font-weight: 600;"> kg</span></div>
+            <div style="font-size: 11px; color: #6F6E66; margin-top: 8px;">3h 40m carried · commute + trail</div>
+          </div>
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: #6F6E66;">SPINAL LOAD</div>
+            <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px; color: #E8B44C;">Mod.</div>
+            <div style="font-size: 11px; color: #6F6E66; margin-top: 8px;">Upper-back strain 14% above usual</div>
+          </div>
+        </div>
+
+        <!-- Load symmetry -->
+        <div style="background: #171815; border: 1px solid rgba(232,180,76,0.3); border-radius: 22px; padding: 20px; margin-top: 12px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66;">LOAD SYMMETRY · YESTERDAY</div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-top: 16px;">
+            <div style="font-size: 22px; font-weight: 800; color: #E8B44C;">58%</div>
+            <div style="flex: 1; display: flex; height: 12px; border-radius: 6px; overflow: hidden;">
+              <div style="width: 58%; background: linear-gradient(90deg, #E8B44C, #C08A2E);"></div>
+              <div style="width: 42%; background: #3A3B36;"></div>
+            </div>
+            <div style="font-size: 22px; font-weight: 800; color: #6F6E66;">42%</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #6F6E66; margin-top: 8px;"><span>LEFT SHOULDER</span><span>RIGHT</span></div>
+          <div style="font-size: 13.5px; color: #A19F96; line-height: 1.55; margin-top: 14px; text-wrap: pretty;"><span style="color: #FF6A2B; font-weight: 600;">Darwin:</span> You carried left-heavy for most of the trail — that's the load your left foot is absorbing today. Cinch the right strap and re-seat the hip belt before your next carry.</div>
+          <div onClick="{{ goDarwin }}" style="display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 600; color: #FF6A2B; cursor: pointer;">See how this connects to today's insight →</div>
+        </div>
+
+        <!-- Trail exertion -->
+        <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 18px; margin-top: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #6F6E66;">TRAIL EXERTION · YESTERDAY</div>
+            <div style="font-size: 13px; font-weight: 700;">6.2<span style="color: #6F6E66; font-weight: 600;">/10</span></div>
+          </div>
+          <div style="display: flex; gap: 24px; margin-top: 14px;">
+            <div><div style="font-size: 22px; font-weight: 800;">412<span style="font-size: 12px; color: #6F6E66; font-weight: 600;"> m</span></div><div style="font-size: 11px; color: #6F6E66;">Elevation gain</div></div>
+            <div><div style="font-size: 22px; font-weight: 800;">11.2<span style="font-size: 12px; color: #6F6E66; font-weight: 600;"> km</span></div><div style="font-size: 11px; color: #6F6E66;">Distance</div></div>
+            <div><div style="font-size: 22px; font-weight: 800;">2:05</div><div style="font-size: 11px; color: #6F6E66;">Under load</div></div>
+          </div>
+        </div>
+
+        <!-- Hydration nudge -->
+        <div style="display: flex; align-items: center; gap: 14px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px 18px; margin-top: 12px;">
+          <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(122,140,163,0.15); display: flex; align-items: center; justify-content: center; color: #7A8CA3; font-size: 16px;">◦</div>
+          <div style="font-size: 13.5px; color: #A19F96; line-height: 1.5;">For tomorrow's carry: sip every 20 minutes and ease your pace on the climbs — your exertion spiked on the steep sections.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ TRENDS ══════════ -->
+    <sc-if value="{{ isTrends }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Longevity Trends" style="padding: 62px 20px 28px; animation: fadeUp 0.35s ease both;">
+        <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em;">Trends</div>
+        <div style="font-size: 14px; color: #A19F96; margin-top: 4px;">The long game, in plain language.</div>
+
+        <!-- Longevity index hero -->
+        <div style="background: linear-gradient(160deg, #1D1E1A, #151612); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 24px; margin-top: 20px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #6F6E66;">LONGEVITY INDEX</div>
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 8px;">
+            <div style="font-size: 76px; font-weight: 800; letter-spacing: -0.045em; line-height: 1;">76</div>
+            <div style="font-size: 15px; font-weight: 700; color: #96C06E;">+4 this quarter</div>
+          </div>
+          <svg viewBox="0 0 320 60" style="width: 100%; height: 56px; margin-top: 14px;">
+            <polyline points="0,46 27,44 54,45 81,40 108,41 135,36 162,37 189,32 216,33 243,28 270,27 297,23 320,21" fill="none" stroke="#FF6A2B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="420" style="animation: drawLine 1.6s ease-out both;"></polyline>
+            <circle cx="320" cy="21" r="4" fill="#FF6A2B"></circle>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #6F6E66; margin-top: 4px;"><span>APR</span><span>JUL</span></div>
+          <div style="font-size: 15px; color: #D8D6CE; line-height: 1.6; margin-top: 16px; text-wrap: pretty;">You're aging well, Maya. Movement quality and cold resilience are doing the heavy lifting — the way you move at 38 predicts how you'll move at 68, and yours is getting smoother.</div>
+        </div>
+
+        <!-- Trend rows -->
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px;">
+          <div style="display: flex; align-items: center; gap: 16px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px 18px;">
+            <div style="flex: 1;">
+              <div style="font-size: 15px; font-weight: 700;">Vitality</div>
+              <div style="font-size: 12px; color: #6F6E66; margin-top: 2px;">12-week avg 78 · steady climb</div>
+            </div>
+            <svg viewBox="0 0 120 32" style="width: 104px; height: 32px;"><polyline points="0,26 12,24 24,25 36,21 48,22 60,19 72,20 84,16 96,17 108,13 120,12" fill="none" stroke="#96C06E" stroke-width="2" stroke-linecap="round"></polyline></svg>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px 18px;">
+            <div style="flex: 1;">
+              <div style="font-size: 15px; font-weight: 700;">Movement quality</div>
+              <div style="font-size: 12px; color: #6F6E66; margin-top: 2px;">Improving since May · small dip this week</div>
+            </div>
+            <svg viewBox="0 0 120 32" style="width: 104px; height: 32px;"><polyline points="0,25 15,22 30,20 45,18 60,15 75,13 90,11 105,15 120,17" fill="none" stroke="#E8B44C" stroke-width="2" stroke-linecap="round"></polyline></svg>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 16px 18px;">
+            <div style="flex: 1;">
+              <div style="font-size: 15px; font-weight: 700;">Recovery</div>
+              <div style="font-size: 12px; color: #6F6E66; margin-top: 2px;">Consistent · protect your sleep window</div>
+            </div>
+            <svg viewBox="0 0 120 32" style="width: 104px; height: 32px;"><polyline points="0,17 15,18 30,16 45,17 60,15 75,17 90,16 105,15 120,16" fill="none" stroke="#7A8CA3" stroke-width="2" stroke-linecap="round"></polyline></svg>
+          </div>
+        </div>
+
+        <!-- Darwin's quarterly note -->
+        <div style="background: #171815; border: 1px solid rgba(255,255,255,0.07); border-radius: 22px; padding: 20px; margin-top: 14px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #FF6A2B;">DARWIN · QUARTERLY READ</div>
+          <div style="font-size: 14px; color: #D8D6CE; line-height: 1.65; margin-top: 12px; text-wrap: pretty;">What's actually improving: your stride got 6% more symmetric since spring, you recover from cold 12% faster, and your standing time is up an hour a day. What to work on: left-side loading keeps creeping in when you carry — we fixed it in May, and we'll fix it again this week. That's normal. Longevity isn't a streak, it's a habit of noticing early.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ MEMBERSHIP ══════════ -->
+    <sc-if value="{{ isMembership }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Membership" style="padding: 62px 20px 28px; animation: fadeUp 0.35s ease both;">
+        <div onClick="{{ goToday }}" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6F6E66; cursor: pointer; margin-bottom: 14px;">← Today</div>
+
+        <div style="background: linear-gradient(140deg, #26221C, #151612); border: 1px solid rgba(255,106,43,0.25); border-radius: 24px; padding: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: #FF6A2B;">VANTAGE MEMBER</div>
+              <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 8px;">Maya Chen</div>
+              <div style="font-size: 12px; color: #6F6E66; margin-top: 2px;">Member since 2025 · 3 sensors live</div>
+            </div>
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #FF6A2B, #B33F12); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #161511;">M</div>
+          </div>
+          <div style="display: flex; gap: 24px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.07);">
+            <div><div style="font-size: 20px; font-weight: 800;">284</div><div style="font-size: 10.5px; color: #6F6E66;">Days of data</div></div>
+            <div><div style="font-size: 20px; font-weight: 800;">76</div><div style="font-size: 10.5px; color: #6F6E66;">Longevity Index</div></div>
+            <div><div style="font-size: 20px; font-weight: 800;">$96</div><div style="font-size: 10.5px; color: #6F6E66;">Gear credits</div></div>
+          </div>
+        </div>
+
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66; margin: 22px 0 10px;">CONNECTED BRANDS</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 16px 12px; text-align: center;">
+            <div style="font-weight: 800; font-size: 13px; letter-spacing: 0.02em;">THE NORTH FACE</div>
+            <div style="font-size: 11px; color: #6F6E66; margin-top: 6px;">2 items live</div>
+          </div>
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 16px 12px; text-align: center;">
+            <div style="font-weight: 800; font-size: 13px; letter-spacing: 0.02em;">VANS</div>
+            <div style="font-size: 11px; color: #6F6E66; margin-top: 6px;">1 item live</div>
+          </div>
+          <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 16px 12px; text-align: center;">
+            <div style="font-weight: 800; font-size: 13px; letter-spacing: 0.02em; color: #6F6E66;">TIMBERLAND</div>
+            <div style="font-size: 11px; color: #6F6E66; margin-top: 6px;">Add gear</div>
+          </div>
+        </div>
+
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #6F6E66; margin: 22px 0 10px;">THIS MONTH</div>
+        <div style="background: #1B1C19; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div style="font-size: 16px; font-weight: 700;">Ridgeline 100</div>
+            <div style="font-size: 12px; color: #6F6E66;">3,214 members in</div>
+          </div>
+          <div style="font-size: 12.5px; color: #A19F96; margin-top: 4px;">100 km on trails this July, any pace.</div>
+          <div style="height: 8px; background: #2C2D29; border-radius: 4px; margin-top: 14px; overflow: hidden;">
+            <div style="width: 62%; height: 100%; background: linear-gradient(90deg, #FF6A2B, #FF8B55); border-radius: 4px;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #6F6E66; margin-top: 8px;"><span>62 km done</span><span>38 to go — you've got this</span></div>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <!-- ══════════ TAB BAR ══════════ -->
+  <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; border-top: 1px solid rgba(255,255,255,0.07); background: rgba(15,16,14,0.92); backdrop-filter: blur(16px); padding: 10px 8px 6px;">
+      <div onClick="{{ goToday }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px 0;">
+        <svg viewBox="0 0 24 24" style="width: 22px; height: 22px;"><circle cx="12" cy="12" r="8" fill="none" stroke="{{ tabTodayC }}" stroke-width="2"></circle><circle cx="12" cy="12" r="2.5" fill="{{ tabTodayC }}"></circle></svg>
+        <div style="font-size: 10px; font-weight: 600; color: {{ tabTodayC }};">Today</div>
+      </div>
+      <div onClick="{{ goDarwin }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px 0;">
+        <svg viewBox="0 0 24 24" style="width: 22px; height: 22px;"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18" stroke="{{ tabCoachC }}" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
+        <div style="font-size: 10px; font-weight: 600; color: {{ tabCoachC }};">Coach</div>
+      </div>
+      <div onClick="{{ goGear }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px 0;">
+        <svg viewBox="0 0 24 24" style="width: 22px; height: 22px;"><rect x="4" y="4" width="10" height="10" rx="2.5" fill="none" stroke="{{ tabGearC }}" stroke-width="2"></rect><rect x="10" y="10" width="10" height="10" rx="2.5" fill="none" stroke="{{ tabGearC }}" stroke-width="2"></rect></svg>
+        <div style="font-size: 10px; font-weight: 600; color: {{ tabGearC }};">Gear</div>
+      </div>
+      <div onClick="{{ goTrends }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px 0;">
+        <svg viewBox="0 0 24 24" style="width: 22px; height: 22px;"><polyline points="4,17 9,11 13,14 20,6" fill="none" stroke="{{ tabTrendsC }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+        <div style="font-size: 10px; font-weight: 600; color: {{ tabTrendsC }};">Trends</div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;skipOnboarding&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Demo&quot;}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'onboarding',
+    obStep: 0,
+    scanned: 0,
+    plan: [
+      { text: 'Lighten the pack — keep it under 6 kg today', done: false },
+      { text: 'Even out your stride: short steps, both straps cinched', done: false },
+      { text: 'Screen-free hour before bed — I\u2019ll recheck HRV tonight', done: false },
+    ],
+    chat: [
+      { who: 'd', text: 'Ask me anything about today\u2019s plan — or why I flagged your left side.' },
+    ],
+    chatText: '',
+    reordered: false,
+    replyIdx: 0,
+  };
+
+  componentDidMount() {
+    if (this.props.skipOnboarding) this.setState({ screen: 'today' });
+  }
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.skipOnboarding !== this.props.skipOnboarding) {
+      this.setState({ screen: this.props.skipOnboarding ? 'today' : 'onboarding', obStep: 0, scanned: 0 });
+    }
+  }
+
+  nav(screen) {
+    this.setState({ screen }, () => { if (this.scrollEl) this.scrollEl.scrollTop = 0; });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = '#FF6A2B';
+    const mk = (name) => () => this.nav(name);
+
+
+    const planItems = s.plan.map((p, i) => ({
+      text: p.text,
+      check: p.done ? '\u2713' : '',
+      ringColor: p.done ? accent : 'rgba(255,255,255,0.25)',
+      fill: p.done ? accent : 'transparent',
+      textColor: p.done ? '#6F6E66' : '#F4F2EC',
+      deco: p.done ? 'line-through' : 'none',
+      toggle: () => this.setState((st) => ({
+        plan: st.plan.map((q, j) => (j === i ? { ...q, done: !q.done } : q)),
+      })),
+    }));
+
+    const chatMsgs = s.chat.map((m) => ({
+      text: m.text,
+      align: m.who === 'm' ? 'flex-end' : 'flex-start',
+      bg: m.who === 'm' ? accent : '#222320',
+      col: m.who === 'm' ? '#161511' : '#F4F2EC',
+    }));
+
+    const replies = [
+      'Good question. Short version: yesterday\u2019s left-heavy carry made your left foot absorb more impact, and your overnight numbers show the cost. One light, symmetric day fixes it \u2014 no need to skip movement entirely.',
+      'Yes \u2014 a walk is great today. Keep the pack light, take shorter strides, and I\u2019ll compare your left/right pressure when you\u2019re back.',
+      'I\u2019ll check your overnight HRV and breathing tonight. If both bounce back \u2014 and they usually do \u2014 you\u2019re clear for a full trail day tomorrow.',
+    ];
+
+    const sendChat = () => {
+      const t = s.chatText.trim();
+      if (!t) return;
+      const reply = replies[s.replyIdx % replies.length];
+      this.setState((st) => ({
+        chat: [...st.chat, { who: 'm', text: t }],
+        chatText: '',
+        replyIdx: st.replyIdx + 1,
+      }));
+      clearTimeout(this._replyT);
+      this._replyT = setTimeout(() => {
+        this.setState((st) => ({ chat: [...st.chat, { who: 'd', text: reply }] }));
+      }, 900);
+    };
+
+    const scanHints = ['Tap to scan your first item', 'Nice \u2014 2 more to go', 'One more \u2014 the pack', ''];
+
+    return {
+      // routing
+      isOnboarding: s.screen === 'onboarding',
+      isToday: s.screen === 'today',
+      isDarwin: s.screen === 'darwin',
+      isGear: s.screen === 'gear',
+      isFootwear: s.screen === 'footwear',
+      isJacket: s.screen === 'jacket',
+      isPack: s.screen === 'pack',
+      isTrends: s.screen === 'trends',
+      isMembership: s.screen === 'membership',
+      showTabs: s.screen !== 'onboarding',
+      scrollRef: (el) => { this.scrollEl = el; },
+      heroVideoRef: (el) => {
+        if (el) {
+          el.muted = true;
+          el.setAttribute('muted', '');
+          el.play().catch(() => {});
+        }
+      },
+      goToday: mk('today'), goDarwin: mk('darwin'), goGear: mk('gear'),
+      goFootwear: mk('footwear'), goJacket: mk('jacket'), goPack: mk('pack'),
+      goTrends: mk('trends'), goMembership: mk('membership'),
+      restartDemo: () => this.setState({
+        screen: 'onboarding',
+        obStep: 0,
+        scanned: 0,
+        plan: s.plan.map((p) => ({ ...p, done: false })),
+        chat: s.chat.slice(0, 1),
+        chatText: '',
+        reordered: false,
+        replyIdx: 0,
+      }, () => { if (this.scrollEl) this.scrollEl.scrollTop = 0; }),
+
+      // tab colors
+      tabTodayC: s.screen === 'today' ? accent : '#6F6E66',
+      tabCoachC: s.screen === 'darwin' ? accent : '#6F6E66',
+      tabGearC: ['gear', 'footwear', 'jacket', 'pack'].includes(s.screen) ? accent : '#6F6E66',
+      tabTrendsC: s.screen === 'trends' ? accent : '#6F6E66',
+
+      // onboarding
+      obStep0: s.obStep === 0,
+      obStep1: s.obStep === 1,
+      startSetup: () => this.setState({ obStep: 1 }),
+      enterApp: () => this.nav('today'),
+      scanNext: () => this.setState((st) => ({ scanned: Math.min(3, st.scanned + 1) })),
+      scanned1: s.scanned >= 1,
+      scanned2: s.scanned >= 2,
+      scanned3: s.scanned >= 3,
+      scanIncomplete: s.scanned < 3,
+      scanDone: s.scanned >= 3,
+      scanHint: scanHints[s.scanned],
+
+      // darwin
+      planItems,
+      chatMsgs,
+      chatText: s.chatText,
+      onChatChange: (e) => this.setState({ chatText: e.target.value }),
+      onChatKey: (e) => { if (e.key === 'Enter') sendChat(); },
+      sendChat,
+
+      // commerce
+      reordered: s.reordered,
+      notReordered: !s.reordered,
+      reorder: () => this.setState({ reordered: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>
